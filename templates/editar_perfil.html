@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Editar Perfil</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.css') }}">
+  <style>
+    body {
+      background: linear-gradient(135deg, #2dce89, #0d6efd);
+      background-size: 400% 400%;
+      animation: gradientAnimation 15s ease infinite;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #212529;
+    }
+  
+    @keyframes gradientAnimation {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+  
+    .form-container {
+      max-width: 600px;
+      margin: 80px auto;
+      background-color: #ffffff;
+      padding: 40px 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+  
+    h3 {
+      color: #2dce89;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+  
+    label {
+      font-weight: 600;
+      color: #2dce89;
+    }
+  
+    .form-control {
+      border-radius: 8px;
+      border: 1px solid #ced4da;
+      padding: 10px 15px;
+      font-size: 15px;
+    }
+  
+    .btn-group-custom {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 30px;
+    }
+  
+    .btn-success {
+      background-color: #2dce89;
+      border: none;
+      font-weight: 600;
+      color: #fff;
+    }
+  
+    .btn-success:hover {
+      background-color: #28b67a;
+    }
+  
+    .btn-outline-primary {
+      border-color: #2dce89;
+      color: #2dce89;
+      font-weight: 600;
+    }
+  
+    .btn-outline-primary:hover {
+      background-color: #2dce89;
+      color: #fff;
+    }
+  
+    .btn-secondary {
+      background-color: #6c757d;
+      border: none;
+      color: #fff;
+      font-weight: 600;
+    }
+  
+    .btn-secondary:hover {
+      background-color: #5a6268;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h3>Editar Información de Perfil</h3>
+    <form method="POST">
+  <div class="form-group mb-3">
+    <label for="usuario">Nombre de usuario</label>
+    <input type="text" class="form-control" name="usuario" value="{{ cliente.usuario }}" required>
+  </div>
+  
+  <div class="form-group mb-3">
+    <label for="correo">Correo electrónico</label>
+    <input type="email" class="form-control" name="correo" id="correo" value="{{ cliente.correo or '' }}" required>
+  </div>
+  
+  <div class="form-group mb-3">
+    <label for="direccion">Dirección</label>
+    <input type="text" class="form-control" name="direccion" value="{{ cliente.direccion or '' }}">
+  </div>
+  
+  <div class="form-group mb-4">
+    <label for="telefono">Teléfono</label>
+    <input type="text" class="form-control" name="telefono" value="{{ cliente.telefono or '' }}">
+  </div>
+
+  <div class="btn-group-custom">
+    <button type="submit" class="btn btn-success">Guardar cambios</button>
+    <a href="{{ url_for('cliente_dashboard') }}" class="btn btn-outline-primary">Regresar al perfil</a>
+    <a href="{{ url_for('cliente_dashboard') }}" class="btn btn-secondary">Cancelar</a>
+  </div>
+</form>
+
+  </div>
+
+</body>
+</html>
